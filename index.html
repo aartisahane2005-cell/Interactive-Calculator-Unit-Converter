@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 01: Interactive Calculator & Unit Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container header-container">
+      <div class="brand">
+        <div class="brand-badge">Project 01</div>
+        <h1 class="brand-title">Interactive Calculator & Unit Converter</h1>
+      </div>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="calc-tab">
+          <span class="tab-icon">🔢</span>
+          <span>Calculator</span>
+        </button>
+        <button class="tab-btn" data-tab="unit-tab">
+          <span class="tab-icon">📏</span>
+          <span>Unit Converter</span>
+        </button>
+        <button class="tab-btn" data-tab="currency-tab">
+          <span class="tab-icon">💱</span>
+          <span>Currency Converter</span>
+        </button>
+        <button class="tab-btn" data-tab="info-tab">
+          <span class="tab-icon">ℹ️</span>
+          <span>Project Info</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- TAB 1: CALCULATOR -->
+    <section id="calc-tab" class="tab-panel active">
+      <div class="panel-header text-center">
+        <h2>Smart Interactive Calculator</h2>
+        <p class="subtitle">Supports basic arithmetic (+, -, ×, ÷), exponents (^), modulus (%), and calculation history.</p>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Calculator Device -->
+        <div class="card calc-card">
+          <div class="calc-display-wrapper">
+            <div class="calc-history-expression" id="calc-expression">0</div>
+            <div class="calc-main-display" id="calc-display">0</div>
+          </div>
+
+          <div class="calc-keypad">
+            <button class="calc-btn btn-fn" data-action="clear">AC</button>
+            <button class="calc-btn btn-fn" data-action="backspace">⌫</button>
+            <button class="calc-btn btn-fn" data-action="percent">%</button>
+            <button class="calc-btn btn-op" data-action="divide">÷</button>
+
+            <button class="calc-btn btn-num" data-num="7">7</button>
+            <button class="calc-btn btn-num" data-num="8">8</button>
+            <button class="calc-btn btn-num" data-num="9">9</button>
+            <button class="calc-btn btn-op" data-action="multiply">×</button>
+
+            <button class="calc-btn btn-num" data-num="4">4</button>
+            <button class="calc-btn btn-num" data-num="5">5</button>
+            <button class="calc-btn btn-num" data-num="6">6</button>
+            <button class="calc-btn btn-op" data-action="subtract">−</button>
+
+            <button class="calc-btn btn-num" data-num="1">1</button>
+            <button class="calc-btn btn-num" data-num="2">2</button>
+            <button class="calc-btn btn-num" data-num="3">3</button>
+            <button class="calc-btn btn-op" data-action="add">+</button>
+
+            <button class="calc-btn btn-fn" data-action="power">^</button>
+            <button class="calc-btn btn-num" data-num="0">0</button>
+            <button class="calc-btn btn-num" data-action="decimal">.</button>
+            <button class="calc-btn btn-equal" data-action="calculate">=</button>
+          </div>
+        </div>
+
+        <!-- History Sidebar -->
+        <div class="card history-card">
+          <div class="history-header">
+            <h3 class="card-title">📜 Calculation History</h3>
+            <button type="button" class="btn btn-xs btn-outline" id="btn-clear-history">Clear</button>
+          </div>
+          <div class="history-list" id="calc-history-list">
+            <p class="empty-history-text">No calculations yet. Use the keypad or your keyboard!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: UNIT CONVERTER -->
+    <section id="unit-tab" class="tab-panel">
+      <div class="panel-header text-center">
+        <h2>Multi-Unit Converter</h2>
+        <p class="subtitle">Convert distance (km/miles), temperature (Celsius/Fahrenheit), length (meters/feet), and weight (kg/lbs).</p>
+      </div>
+
+      <div class="converter-container card">
+        <!-- Category selector -->
+        <div class="category-tabs">
+          <button class="cat-btn active" data-category="length">📏 Length / Distance</button>
+          <button class="cat-btn" data-category="temp">🌡️ Temperature</button>
+          <button class="cat-btn" data-category="weight">⚖️ Weight / Mass</button>
+        </div>
+
+        <div class="converter-box">
+          <!-- Left side: From -->
+          <div class="converter-column">
+            <label class="input-label" for="unit-from-val">From Value:</label>
+            <input type="number" id="unit-from-val" class="converter-input" value="10" step="any">
+            <label class="input-label" for="unit-from-select">Select Unit:</label>
+            <select id="unit-from-select" class="converter-select"></select>
+          </div>
+
+          <!-- Swap Button -->
+          <button type="button" class="swap-btn" id="btn-swap-units" title="Swap Units">⇄</button>
+
+          <!-- Right side: To -->
+          <div class="converter-column">
+            <label class="input-label" for="unit-to-val">Result (To):</label>
+            <input type="text" id="unit-to-val" class="converter-input" readonly>
+            <label class="input-label" for="unit-to-select">Select Unit:</label>
+            <select id="unit-to-select" class="converter-select"></select>
+          </div>
+        </div>
+
+        <!-- Formula display -->
+        <div class="formula-banner">
+          <span class="formula-label">Formula / Rule:</span>
+          <span class="formula-text" id="unit-formula">1 Kilometer = 0.621371 Miles</span>
+        </div>
+
+        <!-- Common Quick Presets -->
+        <div class="presets-section">
+          <span class="presets-title">Quick Presets:</span>
+          <div class="preset-buttons" id="preset-buttons">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CURRENCY CONVERTER -->
+    <section id="currency-tab" class="tab-panel">
+      <div class="panel-header text-center">
+        <h2>Global Currency Converter</h2>
+        <p class="subtitle">Convert between major global currencies with instant calculation and real-time exchange references.</p>
+      </div>
+
+      <div class="converter-container card">
+        <div class="converter-box">
+          <!-- From Currency -->
+          <div class="converter-column">
+            <label class="input-label" for="curr-from-val">Amount:</label>
+            <input type="number" id="curr-from-val" class="converter-input" value="100" min="0" step="any">
+            <label class="input-label" for="curr-from-select">From Currency:</label>
+            <select id="curr-from-select" class="converter-select">
+              <option value="USD">🇺🇸 USD - United States Dollar</option>
+              <option value="INR" selected>🇮🇳 INR - Indian Rupee</option>
+              <option value="EUR">🇪🇺 EUR - Euro</option>
+              <option value="GBP">🇬🇧 GBP - British Pound</option>
+              <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+              <option value="AED">🇦🇪 AED - UAE Dirham</option>
+              <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+            </select>
+          </div>
+
+          <!-- Swap Button -->
+          <button type="button" class="swap-btn" id="btn-swap-curr" title="Swap Currencies">⇄</button>
+
+          <!-- To Currency -->
+          <div class="converter-column">
+            <label class="input-label" for="curr-to-val">Converted Amount:</label>
+            <input type="text" id="curr-to-val" class="converter-input" readonly>
+            <label class="input-label" for="curr-to-select">To Currency:</label>
+            <select id="curr-to-select" class="converter-select">
+              <option value="USD" selected>🇺🇸 USD - United States Dollar</option>
+              <option value="INR">🇮🇳 INR - Indian Rupee</option>
+              <option value="EUR">🇪🇺 EUR - Euro</option>
+              <option value="GBP">🇬🇧 GBP - British Pound</option>
+              <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+              <option value="AED">🇦🇪 AED - UAE Dirham</option>
+              <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="formula-banner">
+          <span class="formula-label">Exchange Rate Reference:</span>
+          <span class="formula-text" id="curr-rate-badge">1 USD ≈ 86.50 INR</span>
+        </div>
+
+        <!-- Currency Quick Table -->
+        <div class="currency-table-wrapper">
+          <h4 class="subcard-title">💵 Popular Benchmark Rates (Base: 1 USD)</h4>
+          <div class="currency-grid">
+            <div class="curr-pill">1 USD = 86.50 INR</div>
+            <div class="curr-pill">1 USD = 0.95 EUR</div>
+            <div class="curr-pill">1 USD = 0.79 GBP</div>
+            <div class="curr-pill">1 USD = 1.40 CAD</div>
+            <div class="curr-pill">1 USD = 3.67 AED</div>
+            <div class="curr-pill">1 USD = 154.20 JPY</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PROJECT INFO & SUBMISSION GUIDE -->
+    <section id="info-tab" class="tab-panel">
+      <div class="panel-header text-center">
+        <h2>Internship Project 01 Overview</h2>
+        <p class="subtitle">Complete implementation details, GitHub upload instructions, and live link guide.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="card">
+          <h3 class="card-title">📌 Project 01 Details</h3>
+          <p><strong>Assignment:</strong> Interactive Calculator & Unit Converter</p>
+          <p><strong>Platform:</strong> InternCircle Student Portal (interncircle.in)</p>
+          <p><strong>Status:</strong> Ready for Submission</p>
+          <p style="margin-top: 0.75rem;"><strong>Requirements Satisfied:</strong></p>
+          <ul class="feature-list">
+            <li>✅ Basic arithmetic (+, -, *, /, %, ^) with division by zero prevention.</li>
+            <li>✅ Unit conversion (km to miles, Celsius to Fahrenheit, meters to feet, kg to lbs).</li>
+            <li>✅ Currency conversion (USD, INR, EUR, GBP, CAD, AED, JPY).</li>
+            <li>✅ Input validation using while loops in Python.</li>
+            <li>✅ Dual architecture: Python CLI program (<code>calculator.py</code>) + Interactive Web Application (GitHub Pages).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🚀 InternCircle Submission Form Values</h3>
+          <div class="submission-field-guide">
+            <div class="guide-item">
+              <span class="guide-tag">Field 1</span>
+              <strong>Link to your work</strong>
+              <p class="guide-text">Your GitHub Repository URL, e.g.:<br><code>https://github.com/&lt;your-username&gt;/project-01-interactive-calculator-unit-converter</code></p>
+            </div>
+            <div class="guide-item">
+              <span class="guide-tag">Field 2</span>
+              <strong>Live demo link (optional)</strong>
+              <p class="guide-text">Your GitHub Pages Live Demo URL, e.g.:<br><code>https://&lt;your-username&gt;.github.io/project-01-interactive-calculator-unit-converter/</code></p>
+            </div>
+            <div class="guide-item">
+              <span class="guide-tag">Field 3</span>
+              <strong>Submission notes</strong>
+              <p class="guide-text">Summary of work completed, modules implemented, and how to test.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer text-center">
+    <p>Project 01 • InternCircle Internship Assignment • Built with Python, HTML5, CSS3 & JavaScript</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
